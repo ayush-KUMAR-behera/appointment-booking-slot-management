@@ -9,47 +9,71 @@ exception handling, and Swagger-based API documentation using MySQL.
 
 ## Tech Stack
 
-- Java 17  
-- Spring Boot 3  
-- JPA / Hibernate  
-- MySQL  
-- Swagger (Springdoc OpenAPI)  
-- ModelMapper  
-- Maven  
+| Layer             | Technology                  |
+| ----------------- | --------------------------- |
+| Language          | Java 17                     |
+| Framework         | Spring Boot 3               |
+| ORM               | JPA / Hibernate             |
+| Database          | MySQL                       |
+| API Documentation | Swagger (Springdoc OpenAPI) |
+| Mapping           | ModelMapper                 |
+| Build Tool        | Maven                       |
+
 
 ---
 
 ## Concepts Implemented
 
-- Entity Mapping  
-  - @OneToOne  
-  - @OneToMany  
-  - @ManyToOne  
-- Fetch Types (LAZY)  
-- Cascade Types & Orphan Removal  
-- DTO-Based API Design  
-- ModelMapper (Entity ↔ DTO mapping)  
-- Transaction Management (`@Transactional`)  
-- Bean Validation (`@Valid`)  
-- Global Exception Handling (`@ControllerAdvice`)  
-- Custom Exceptions  
-- Swagger / OpenAPI Documentation  
+ JPA & Hibernate
+
+@OneToOne
+
+@OneToMany
+
+@ManyToOne
+
+Fetch Types (LAZY)
+
+Cascade Types
+
+Orphan Removal
+
+Enum mapping
+
+Spring Boot & Backend Design
+
+RESTful API design
+
+DTO-based request & response handling
+
+ModelMapper (Entity ↔ DTO)
+
+Transaction Management (@Transactional)
+
+Bean Validation (@Valid, @NotNull, @Future, etc.)
+
+Global Exception Handling (@ControllerAdvice)
+
+Custom Business Exceptions
+
+Clean Service & Repository layers
 
 ---
 
 ## Project Structure
 
-src/main/java  
- ┣ controller  
- ┣ service  
- ┃ ┗ impl  
- ┣ repository  
- ┣ dto  
- ┣ entity  
- ┃ ┗ enums  
- ┣ exception  
- ┣ config  
- ┗ AppointmentBookingAndSlotManagementApplication  
+src/main/java
+ ┣ controller        → REST Controllers
+ ┣ service
+ ┃ ┗ impl            → Business Logic Implementation
+ ┣ repository        → JPA Repositories
+ ┣ dto               → Request & Response DTOs
+ ┣ entity
+ ┃ ┗ enums            → Domain Enums
+ ┣ exception          → Custom Exceptions & Global Handler
+ ┣ config             → Configuration Classes
+ ┗ AppointmentBookingAndSlotManagementApplication
+
 
 ---
 
@@ -58,3 +82,25 @@ src/main/java
 Swagger UI is available after running the application:
 
 http://localhost:8080/swagger-ui/index.html
+
+Features:
+
+Interactive API testing
+
+Request/response schema visibility
+
+Validation error previews
+
+## Database Configuration
+
+`application.properties`:
+
+```propertie
+spring.datasource.url=jdbc:mysql://localhost:3306/Projects
+spring.datasource.username=root
+spring.datasource.password=TIGER
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
