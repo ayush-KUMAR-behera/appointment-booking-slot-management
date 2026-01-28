@@ -1,7 +1,6 @@
 # Appointment Booking & Time Slot Management (Spring Boot + MySQL)
 
-This project demonstrates complete usage of **Spring Boot, JPA, and Hibernate**
-to build a real-world **Appointment Booking & Time Slot Management system**.  
+A production-ready Appointment Booking & Time Slot Management System built with Spring Boot. 
 It focuses on entity relationships, transactional service logic, validation,
 exception handling, and Swagger-based API documentation using MySQL.
 
@@ -19,44 +18,24 @@ exception handling, and Swagger-based API documentation using MySQL.
 | Mapping           | ModelMapper                 |
 | Build Tool        | Maven                       |
 
-
 ---
 
-## Concepts Implemented
+## Key Features
 
- JPA & Hibernate
+Complete CRUD operations for appointments and time slots
+Advanced entity relationships (@OneToOne, @OneToMany, @ManyToOne)
+RESTful API with Swagger documentation
+Bean validation and transaction management
+Global exception handling with custom errors
+DTO pattern for clean architecture
+---
 
-@OneToOne
+## Core Concepts
 
-@OneToMany
-
-@ManyToOne
-
-Fetch Types (LAZY)
-
-Cascade Types
-
-Orphan Removal
-
-Enum mapping
-
-Spring Boot & Backend Design
-
-RESTful API design
-
-DTO-based request & response handling
-
-ModelMapper (Entity ↔ DTO)
-
-Transaction Management (@Transactional)
-
-Bean Validation (@Valid, @NotNull, @Future, etc.)
-
-Global Exception Handling (@ControllerAdvice)
-
-Custom Business Exceptions
-
-Clean Service & Repository layers
+JPA & Hibernate
+Entity relationships with LAZY fetching
+Cascade types and orphan removal
+Enum mapping for status management
 
 ---
 
@@ -73,34 +52,59 @@ src/main/java
  ┣ exception          → Custom Exceptions & Global Handler
  ┣ config             → Configuration Classes
  ┗ AppointmentBookingAndSlotManagementApplication
-
-
+ 
 ---
 
-## API Documentation (Swagger)
-
-Swagger UI is available after running the application:
-
-http://localhost:8080/swagger-ui/index.html
-
-Features:
-
-Interactive API testing
-
-Request/response schema visibility
-
-Validation error previews
-
 ## Database Configuration
+application.properties:
 
-`application.properties`:
-
-```propertie
 spring.datasource.url=jdbc:mysql://localhost:3306/Projects
 spring.datasource.username=root
 spring.datasource.password=TIGER
-
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
+
+---
+
+## API documentation available at Swagger UI
+
+Key Functionalities
+Appointment Management: CRUD operations with status tracking (SCHEDULED, COMPLETED, CANCELLED)
+Time Slot Management: Dynamic availability tracking with auto-status updates
+Validation: Conflict prevention and business rule enforcement
+Exception Handling: Consistent error responses with detailed messages
+
+Access Points
+Application: http://localhost:8080
+Swagger UI: http://localhost:8080/swagger-ui.html
+
+---
+
+## API Endpoints
+
+Method          Endpoint                   Description 
+
+POST            /api/appointments          Create appointment
+GET             /api/appointments/{id}     Get appointment
+GET             /api/appointments          List appointments
+PUT             /api/appointments/{id}     Update appointment
+DELETE          /api/appointments/{id}     Cancel appointment
+GET             /api/timeslots/available   Get available slots
+POST           /api/timeslots              Create time slot
+
+---
+
+## Future Enhancements
+
+Spring Security authentication
+Email notifications
+Docker containerization
+
+---
+
+## Author
+Ayush Kumar Behera
+
+
